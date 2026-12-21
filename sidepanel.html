@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SpacePort</title>
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <input id="search" type="text" placeholder="Search tabs…  (Enter opens first match)" autocomplete="off">
+    <button id="fav-add" title="Add active tab to Favorites">★</button>
+  </header>
+
+  <section id="favorites-wrap">
+    <div class="section-title">Favorites</div>
+    <div id="favorites"></div>
+  </section>
+
+  <main id="spaces"></main>
+
+  <button id="new-space">＋ New Space</button>
+
+  <section id="archive-wrap">
+    <div class="section-title">
+      <span>Archive</span>
+      <button id="archive-clear" title="Clear archive">Clear</button>
+    </div>
+    <div id="archive"></div>
+  </section>
+
+  <footer>
+    <label><input type="checkbox" id="archive-enabled"> Auto-archive tabs idle over</label>
+    <input type="number" id="archive-hours" min="1" max="168" step="1"> h
+    <div class="privacy">Local-only · no account · no server · never reads page contents</div>
+    <button id="bmc" title="Support SpacePort's development">☕ Buy me a coffee</button>
+  </footer>
+
+<script src="sidepanel.js"></script>
+</body>
+</html>
