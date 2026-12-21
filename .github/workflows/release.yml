@@ -1,0 +1,26 @@
+name: Build store zip
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate icons
+        run: python3 make_icons.py
+      - name: Validate manifest
+        run: python3 -c "import json; m=json.load(open('manifest.json')); print(m['name'], m['version'])"
+      - name: Zip extension
+        run: |
+          mkdir -p dist/pkg
+          cp -r manifest.json background.js sidepanel.html sidepanel.css sidepanel.js icons dist/pkg/
+          cd dist/pkg && zip -r ../spaceport-${{ github.ref_name }}.zip .
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: spaceport-store-zip
+          path: dist/*.zip
