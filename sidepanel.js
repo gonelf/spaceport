@@ -289,6 +289,61 @@ $('#new-space').addEventListener('click', async () => {
   await chrome.tabs.update(t.id, { active: true });
 });
 $('#archive-clear').addEventListener('click', () => chrome.storage.local.set({ archive: [] }));
+
+// ---- export / import ----
+// Your data lives only in chrome.storage.local. Export downloads it as a
+// plain JSON file you own; import restores it. Still zero network calls —
+// the file moves only where you move it.
+function backupStatus(msg) {
+  const n = $('#backup-status');
+  n.textContent = msg;
+  setTimeout(() => { if (n.textContent === msg) n.textContent = ''; }, 4000);
+}
+$('#export').addEventListener('click', async () => {
+  const store = await getStore();
+  const payload = {
+    app: 'SpacePort', format: 1, exportedAt: new Date().toISOString(),
+    favorites: store.favorites, archive: store.archive, settings: store.settings
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'spaceport-backup.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  backupStatus('Exported ✓');
+});
+$('#import').addEventListener('click', () => $('#import-file').click());
+$('#import-file').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data || !Array.isArray(data.favorites) || !Array.isArray(data.archive)) {
+      throw new Error('not a SpacePort backup');
+    }
+    const cleanTabs = (list) => list
+      .filter(i => i && typeof i.url === 'string' && /^https?:\/\//.test(i.url))
+      .map(i => ({
+        url: i.url,
+        title: typeof i.title === 'string' ? i.title : i.url,
+        favIconUrl: typeof i.favIconUrl === 'string' ? i.favIconUrl : '',
+        ...(typeof i.closedAt === 'number' ? { closedAt: i.closedAt } : {})
+      }));
+    if (!confirm('Import replaces your current Favorites and Archive. Continue?')) return;
+    await chrome.storage.local.set({
+      favorites: cleanTabs(data.favorites),
+      archive: cleanTabs(data.archive),
+      settings: Object.assign({}, DEFAULT_SETTINGS, data.settings || {})
+    });
+    backupStatus('Imported ✓');
+    scheduleRender();
+  } catch (err) {
+    backupStatus('Import failed — not a SpacePort backup file.');
+  }
+});
 $('#bmc').addEventListener('click', () => chrome.tabs.create({ url: 'https://buymeacoffee.com/gonelf' }));
 async function saveSettings() {
   const hours = Math.min(168, Math.max(1, Number($('#archive-hours').value) || 12));
