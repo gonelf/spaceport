@@ -25,6 +25,9 @@ Free and open source (MIT). If it saves your sanity:
   and hours adjustable in the footer) are closed and saved to the Archive
   list at the bottom. Click an archived item to restore it. Pinned, active
   and playing tabs are never archived.
+- **Export / Import** — the footer downloads your Favorites, Archive and
+  settings as one JSON file you own, and imports it back on any machine.
+  Local-only doesn't mean trapped: the file moves only where you move it.
 
 ## Permissions (the whole list)
 
