@@ -34,9 +34,10 @@ makes zero network requests. See [PRIVACY.md](PRIVACY.md).
 
 ## Install
 
-**From the Chrome Web Store:** coming soon (listing in review).
+**From the Chrome Web Store (recommended):**
+https://chromewebstore.google.com/detail/spaceport/mblkdbfbgofjfgfedjileloboifnhndk
 
-**From source (works today):**
+**From source:**
 
 1. Clone this repo.
 2. Generate the icons (they're built, not committed):
