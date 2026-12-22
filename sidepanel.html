@@ -32,6 +32,12 @@
     <label><input type="checkbox" id="archive-enabled"> Auto-archive tabs idle over</label>
     <input type="number" id="archive-hours" min="1" max="168" step="1"> h
     <div class="privacy">Local-only · no account · no server · never reads page contents</div>
+    <div class="backup-row">
+      <button id="export" title="Download your Favorites, Archive and settings as a file">Export</button>
+      <button id="import" title="Restore Favorites, Archive and settings from an export file">Import</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+      <span id="backup-status"></span>
+    </div>
     <button id="bmc" title="Support SpacePort's development">☕ Buy me a coffee</button>
   </footer>
 
