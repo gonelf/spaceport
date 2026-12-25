@@ -18,13 +18,14 @@ Free and open source (MIT). If it saves your sanity:
 - **Drag & drop** — drag any tab onto a Space header to move it there;
   drag onto "Loose tabs" to ungroup it.
 - **Favorites** — ★ pins the active tab as a global Favorite (shared across
-  all Spaces, like Arc). Click to jump to it or reopen it; × / right-click
-  removes it.
+  all Spaces, like Arc). Click to jump to it — in whatever window it's open
+  in — or reopen it; × / right-click removes it.
 - **Search** — filter tabs by title/URL; Enter opens the first match.
 - **Auto-archive** — tabs idle longer than the limit (default 12h, on/off
   and hours adjustable in the footer) are closed and saved to the Archive
-  list at the bottom. Click an archived item to restore it. Pinned, active
-  and playing tabs are never archived.
+  list at the bottom (URL, title and time archived; capped at 200 entries,
+  clearable in one click from the Archive header). Click an archived item
+  to restore it. Pinned, active and playing tabs are never archived.
 - **Export / Import** — the footer downloads your Favorites, Archive and
   settings as one JSON file you own, and imports it back on any machine.
   Local-only doesn't mean trapped: the file moves only where you move it.

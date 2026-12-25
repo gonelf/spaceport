@@ -220,12 +220,18 @@ function renderFavorites(favorites) {
 }
 
 async function openFavorite(fav) {
-  const tabs = await chrome.tabs.query({ windowId: winId });
-  const existing = tabs.find(t => t.url === fav.url);
+  // Favorites are global, so look in every window first: if the tab is
+  // already open elsewhere, focus that window instead of duplicating it.
+  const tabs = await chrome.tabs.query({});
+  const existing = tabs.find(t => t.url === fav.url && t.windowId === winId)
+    || tabs.find(t => t.url === fav.url);
   if (existing) {
     await chrome.tabs.update(existing.id, { active: true });
     if (existing.groupId !== -1) {
       await chrome.tabGroups.update(existing.groupId, { collapsed: false });
+    }
+    if (existing.windowId !== winId) {
+      await chrome.windows.update(existing.windowId, { focused: true });
     }
   } else {
     await chrome.tabs.create({ windowId: winId, url: fav.url });

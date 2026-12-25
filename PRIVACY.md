@@ -18,7 +18,9 @@ and stores the following **only in your browser's local extension storage
 (`chrome.storage.local`) on your own device**:
 
 - your Favorites (URL, title, favicon),
-- your auto-archive list (URL, title, favicon, time archived),
+- your auto-archive list (URL, title, favicon, time archived) — capped at
+  200 entries, removable item by item or all at once with the Clear button
+  in the Archive header,
 - your settings (auto-archive on/off and idle-hours limit).
 
 This data never leaves your device, is never transmitted to the developer
